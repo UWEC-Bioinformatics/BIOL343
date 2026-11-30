@@ -1,18 +1,17 @@
 configfile: "config.yaml"
 
-#<!-- rule all:
-#    input: -->
+rule all:
+   input: 
+    "hmwk_fastq_snk/SRR32099541_1.fastq.gz"        
 
+#It's important to know that your snakemake commands shouldn't contain loops, instead snakemake calls the command 20 times.
 rule fetch_fastq:
-    input:
-        "hmwk_sra_list.txt"
     output:
-        "hmwk_fastq_snk"
+        #In the below code fastq is a list, but I don't want it to be a list, I want it to be a wildcard
+        #fastq = expand("hmwk_fastq_snk/{sample}_1.fastq.gz", sample=config['SRAs'])
+        "fastq = hmwk_fastq_snk/{sample}_1.fastq.gz"
     shell:
-        "while IFS= read -r line; do \\" 
-        '   echo "Getting $line from NCBI SRA"; \\'
-        "   parallel-fastq-dump --split-files --sra-id $line --threads 32 --outdir {output} --gzip; \\"
-        "   done < {input}"
+        'parallel-fastq-dump --split-files --sra-id {wildcards.sample} line --threads 32 --outdir hmwk_fastq_snk --gzip'
 
 #<!-- rule fastq_qc: -->
 
