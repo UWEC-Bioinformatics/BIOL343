@@ -1,3 +1,4 @@
+name: hw_6
 channels:
   - conda-forge
   - bioconda
