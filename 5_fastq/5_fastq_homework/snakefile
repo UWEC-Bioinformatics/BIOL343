@@ -1,52 +1,73 @@
 configfile: "config.yaml"
 
 THREADS = config["threads"]
+SAMPLES = config["samples"]
 
 
 rule all:
-    input: "multiqc_report.html"
+    input:
+        "multiqc_report.html"
+
 
 rule fetch_fastq:
     output:
-        "fastq/{sample}.fastq.gz"
+        "fastq/{sample}_1.fastq.gz"
     threads: THREADS
     shell:
-        " parallel-fastq-dump --sra-id --threads{threads} --outdir fastq --gzip"
+        """
+        mkdir -p fastq
+        parallel-fastq-dump --split-files --sra-id {wildcards.sample} --threads {threads} --outdir fastq --gzip
+        """
+
+
 rule fastq_qc:
-    input: "fastq/{sample}.fastq.gz"
-    output: "fastq/qc/{sample}-fastqc.html"
+    input:
+        "fastq/{sample}_1.fastq.gz"
+    output:
+        html="fastq/qc/{sample}_1_fastqc.html",
+        zip="fastq/qc/{sample}_1_fastqc.zip"
     threads: 1
-    shell: """
-    mkdir -p fastq/qc
-    fastqc -t {threads} {input} -o fastq/qc
-    """
+    shell:
+        """
+        mkdir -p fastq/qc
+        fastqc -t {threads} -o fastq/qc {input}
+        """
+
 
 rule trim_filter:
-    input: "fastq/{sample}.fastqz"
-    output: "trimmed/{sample}.fastq.gz"
+    input:
+        "fastq/{sample}_1.fastq.gz"
+    output:
+        "trimmed/{sample}_1.fastq.gz"
     threads: THREADS
-    shell: """
-        mkdir -p trimmed 
-        cutadapt -j 32 -q 20 -m 20 -o {output} 
-        {input}
+    shell:
         """
+        mkdir -p trimmed
+        cutadapt -j {threads} -q 20 -m 20 -o {output} {input}
+        """
+
+
 rule trim_qc:
     input:
-        "trimmed/{sample}.fastq.gz"
+        "trimmed/{sample}_1.fastq.gz"
     output:
-        "trimmed/qc/{sample}_fastqc.html"
+        html="trimmed/qc/{sample}_1_fastqc.html",
+        zip="trimmed/qc/{sample}_1_fastqc.zip"
     threads: 1
     shell:
         """
-        mkdir -p trimmed/qc 
-        fastqc {input} -o trimmed/qc
+        mkdir -p trimmed/qc
+        fastqc -t {threads} -o trimmed/qc {input}
         """
+
+
 rule report:
     input:
-        "fastq/qc",
-        "trimmed/qc"
+        raw=expand("fastq/qc/{sample}_1_fastqc.zip", sample=SAMPLES),
+        trimmed=expand("trimmed/qc/{sample}_1_fastqc.zip", sample=SAMPLES)
     output:
-        "multi_report_html"
+        "multiqc_report.html"
     shell:
-        "multiqc {input} -o "
-    
+        """
+        multiqc --force -d -n {output} {input.raw} {input.trimmed}
+        """
