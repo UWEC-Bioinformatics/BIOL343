@@ -3,165 +3,160 @@ BamQC report
 
 >>>>>>> Input
 
-     bam file = /data/classes/2026/fall/biol343_001/_course_files/Aligned.sorted.bam
+     bam file = ../6_alignment/alignment/star_by_sample/Aligned.sorted.bam
      outfile = qualimap/star/bam/genome_results.txt
 
 
 >>>>>>> Reference
 
-     number of bases = 1,450,710,225 bp
-     number of contigs = 26
+     number of bases = 608,344,308 bp
+     number of contigs = 30
 
 
 >>>>>>> Globals
 
-     number of windows = 425
+     number of windows = 429
 
-     number of reads = 535,810,820
-     number of mapped reads = 464,457,033 (86.68%)
-     number of secondary alignments = 93,080,694
+     number of reads = 663,175,840
+     number of mapped reads = 601,376,404 (90.68%)
+     number of secondary alignments = 138,748,258
 
-     number of mapped paired reads (first in pair) = 232,122,764
-     number of mapped paired reads (second in pair) = 232,334,269
-     number of mapped paired reads (both in pair) = 463,935,462
-     number of mapped paired reads (singletons) = 521,571
-
-     number of mapped bases = 126,536,336,718 bp
-     number of sequenced bases = 21,559,918,134 bp
+     number of mapped bases = 415,281,456,885 bp
+     number of sequenced bases = 30,176,985,857 bp
      number of aligned bases = 0 bp
-     number of duplicated reads (estimated) = 372,402,869
-     duplication rate = 45.35%
+     number of duplicated reads (estimated) = 447,501,500
+     duplication rate = 64.16%
 
 
 >>>>>>> Globals inside
 
-     regions size = 1,124,009,944 (77.48%)
-     number of mapped reads = 440,578,121 (82.23%)
-     number of mapped paired reads (first in pair) = 220,091,640
-     number of mapped paired reads (second in pair) = 220,486,481
-     number of mapped paired reads (both in pair) = 440,115,717
-     number of mapped paired reads (singletons) = 462,404
+     regions size = 355,085,433 (58.37%)
+     number of mapped reads = 494,174,140 (74.52%)
 
 
 >>>>>>> Insert size
 
-     mean insert size = 1,529.9751
-     std insert size = 11,479.2858
-     median insert size = 232
+     mean insert size = 0
+     std insert size = 0
+     median insert size = 0
 
 
 >>>>>>> Mapping quality
 
-     mean mapping quality = 234.8384
+     mean mapping quality = 190.8581
 
 
 >>>>>>> ACTG content
 
-     number of A's = 5,999,751,175 bp (27.83%)
-     number of C's = 4,776,330,801 bp (22.15%)
-     number of T's = 5,971,170,323 bp (27.7%)
-     number of G's = 4,812,339,066 bp (22.32%)
-     number of N's = 326,769 bp (0%)
+     number of A's = 7,736,027,868 bp (25.64%)
+     number of C's = 7,078,951,065 bp (23.46%)
+     number of T's = 8,351,234,970 bp (27.67%)
+     number of G's = 7,010,071,720 bp (23.23%)
+     number of N's = 700,234 bp (0%)
 
-     GC percentage = 44.47%
+     GC percentage = 46.69%
 
 
 >>>>>>> Mismatches and indels
 
     general error rate = 0
     number of mismatches = 0
-    number of insertions = 1,997,817
-    mapped reads with insertion percentage = 0.43%
-    number of deletions = 2,378,266
-    mapped reads with deletion percentage = 0.51%
-    homopolymer indels = 45.8%
+    number of insertions = 8,721,631
+    mapped reads with insertion percentage = 1.44%
+    number of deletions = 9,207,101
+    mapped reads with deletion percentage = 1.52%
+    homopolymer indels = 42.83%
 
 
 >>>>>>> Coverage
 
-     mean coverageData = 112.5758X
-     std coverageData = 1,829.4264X
+     mean coverageData = 1,169.5255X
+     std coverageData = 1,639.8173X
 
-     There is a 42.09% of reference with a coverageData >= 1X
-     There is a 29.13% of reference with a coverageData >= 2X
-     There is a 23.11% of reference with a coverageData >= 3X
-     There is a 19.58% of reference with a coverageData >= 4X
-     There is a 17.19% of reference with a coverageData >= 5X
-     There is a 15.44% of reference with a coverageData >= 6X
-     There is a 14.08% of reference with a coverageData >= 7X
-     There is a 12.99% of reference with a coverageData >= 8X
-     There is a 12.08% of reference with a coverageData >= 9X
-     There is a 11.31% of reference with a coverageData >= 10X
-     There is a 10.65% of reference with a coverageData >= 11X
-     There is a 10.07% of reference with a coverageData >= 12X
-     There is a 9.56% of reference with a coverageData >= 13X
-     There is a 9.1% of reference with a coverageData >= 14X
-     There is a 8.69% of reference with a coverageData >= 15X
-     There is a 8.32% of reference with a coverageData >= 16X
-     There is a 7.98% of reference with a coverageData >= 17X
-     There is a 7.67% of reference with a coverageData >= 18X
-     There is a 7.39% of reference with a coverageData >= 19X
-     There is a 7.13% of reference with a coverageData >= 20X
-     There is a 6.88% of reference with a coverageData >= 21X
-     There is a 6.66% of reference with a coverageData >= 22X
-     There is a 6.44% of reference with a coverageData >= 23X
-     There is a 6.25% of reference with a coverageData >= 24X
-     There is a 6.06% of reference with a coverageData >= 25X
-     There is a 5.89% of reference with a coverageData >= 26X
-     There is a 5.73% of reference with a coverageData >= 27X
-     There is a 5.57% of reference with a coverageData >= 28X
-     There is a 5.43% of reference with a coverageData >= 29X
-     There is a 5.29% of reference with a coverageData >= 30X
-     There is a 5.16% of reference with a coverageData >= 31X
-     There is a 5.03% of reference with a coverageData >= 32X
-     There is a 4.91% of reference with a coverageData >= 33X
-     There is a 4.8% of reference with a coverageData >= 34X
-     There is a 4.69% of reference with a coverageData >= 35X
-     There is a 4.59% of reference with a coverageData >= 36X
-     There is a 4.49% of reference with a coverageData >= 37X
-     There is a 4.4% of reference with a coverageData >= 38X
-     There is a 4.31% of reference with a coverageData >= 39X
-     There is a 4.22% of reference with a coverageData >= 40X
-     There is a 4.14% of reference with a coverageData >= 41X
-     There is a 4.06% of reference with a coverageData >= 42X
-     There is a 3.98% of reference with a coverageData >= 43X
-     There is a 3.91% of reference with a coverageData >= 44X
-     There is a 3.84% of reference with a coverageData >= 45X
-     There is a 3.77% of reference with a coverageData >= 46X
-     There is a 3.71% of reference with a coverageData >= 47X
-     There is a 3.64% of reference with a coverageData >= 48X
-     There is a 3.58% of reference with a coverageData >= 49X
-     There is a 3.53% of reference with a coverageData >= 50X
-     There is a 3.47% of reference with a coverageData >= 51X
+     There is a 57.32% of reference with a coverageData >= 1X
+     There is a 44.36% of reference with a coverageData >= 2X
+     There is a 37.54% of reference with a coverageData >= 3X
+     There is a 33.29% of reference with a coverageData >= 4X
+     There is a 30.35% of reference with a coverageData >= 5X
+     There is a 28.17% of reference with a coverageData >= 6X
+     There is a 26.48% of reference with a coverageData >= 7X
+     There is a 25.11% of reference with a coverageData >= 8X
+     There is a 23.97% of reference with a coverageData >= 9X
+     There is a 23.01% of reference with a coverageData >= 10X
+     There is a 22.17% of reference with a coverageData >= 11X
+     There is a 21.44% of reference with a coverageData >= 12X
+     There is a 20.79% of reference with a coverageData >= 13X
+     There is a 20.21% of reference with a coverageData >= 14X
+     There is a 19.69% of reference with a coverageData >= 15X
+     There is a 19.22% of reference with a coverageData >= 16X
+     There is a 18.79% of reference with a coverageData >= 17X
+     There is a 18.39% of reference with a coverageData >= 18X
+     There is a 18.03% of reference with a coverageData >= 19X
+     There is a 17.69% of reference with a coverageData >= 20X
+     There is a 17.37% of reference with a coverageData >= 21X
+     There is a 17.08% of reference with a coverageData >= 22X
+     There is a 16.8% of reference with a coverageData >= 23X
+     There is a 16.55% of reference with a coverageData >= 24X
+     There is a 16.3% of reference with a coverageData >= 25X
+     There is a 16.07% of reference with a coverageData >= 26X
+     There is a 15.86% of reference with a coverageData >= 27X
+     There is a 15.65% of reference with a coverageData >= 28X
+     There is a 15.45% of reference with a coverageData >= 29X
+     There is a 15.27% of reference with a coverageData >= 30X
+     There is a 15.09% of reference with a coverageData >= 31X
+     There is a 14.92% of reference with a coverageData >= 32X
+     There is a 14.75% of reference with a coverageData >= 33X
+     There is a 14.6% of reference with a coverageData >= 34X
+     There is a 14.45% of reference with a coverageData >= 35X
+     There is a 14.31% of reference with a coverageData >= 36X
+     There is a 14.17% of reference with a coverageData >= 37X
+     There is a 14.03% of reference with a coverageData >= 38X
+     There is a 13.9% of reference with a coverageData >= 39X
+     There is a 13.78% of reference with a coverageData >= 40X
+     There is a 13.66% of reference with a coverageData >= 41X
+     There is a 13.54% of reference with a coverageData >= 42X
+     There is a 13.43% of reference with a coverageData >= 43X
+     There is a 13.32% of reference with a coverageData >= 44X
+     There is a 13.21% of reference with a coverageData >= 45X
+     There is a 13.11% of reference with a coverageData >= 46X
+     There is a 13.01% of reference with a coverageData >= 47X
+     There is a 12.91% of reference with a coverageData >= 48X
+     There is a 12.82% of reference with a coverageData >= 49X
+     There is a 12.72% of reference with a coverageData >= 50X
+     There is a 12.63% of reference with a coverageData >= 51X
 
 
 >>>>>>> Coverage per contig
 
-	NC_141021.1	47053337	4781274050	101.61392060248565	470.47741316326363
-	NC_141022.1	50330605	5403918308	107.36843532876269	379.06623740784676
-	NC_141023.1	51100130	15219323458	297.8333608544636	7953.649742614234
-	NC_141024.1	62463716	4230701135	67.73053871786942	176.25337270799616
-	NC_141025.1	60964385	7590731555	124.51091821889125	558.5221814885009
-	NC_141026.1	51779625	6103905761	117.88238638267465	489.11647114079074
-	NC_141027.1	61804200	6993880914	113.16190346287145	541.5670181154746
-	NC_141028.1	47243374	4889059805	103.48667741215942	384.8055037688787
-	NC_141029.1	46197762	3306261352	71.56756537253904	294.51479955268155
-	NC_141030.1	38495732	4067983207	105.67361615568188	351.5439118450587
-	NC_141031.1	39665076	3405543094	85.85747053654958	322.9749624917395
-	NC_141032.1	41250067	3941432373	95.54972051318123	354.2201923122063
-	NC_141033.1	45022023	3896112575	86.53792778258764	221.06646402181602
-	NC_141034.1	44245082	4104380257	92.76466607068329	375.33045371300034
-	NC_141035.1	40501019	3637929442	89.82315832596706	444.30826401947036
-	NC_141036.1	46225052	5351280386	115.76580565014832	379.2714796199118
-	NC_141037.1	44469779	3125205169	70.27705644770576	431.22614868188975
-	NC_141038.1	41750378	6119405041	146.57124879204687	1451.6386456775115
-	NC_141039.1	39056366	6879486530	176.14251489757137	836.7342562025235
-	NC_141040.1	45949448	4266665980	92.85565258585913	294.1952984568912
-	NC_141041.1	39227714	4774074072	121.70156211498839	363.97218494485986
-	NC_141042.1	31254839	3536170647	113.13994121038345	415.77800684874234
-	NC_141043.1	39698790	4530644644	114.12550971956576	483.5696007639106
-	NC_141044.1	35537130	2333692599	65.66913532409623	229.2311549895781
-	NC_141045.1	32708739	2710208788	82.85885885114678	227.3922324970393
-	NC_002333.2	15576	1337065576	85841.39548022598	97467.47471027027
+	NW_024037047.1	19111453	18321926356	958.6882983727088	2031.1094627618106
+	NW_024037048.1	8513611	6696327939	786.5437989825939	937.5826705503079
+	NW_024037049.1	5269135	4315158563	818.9500863044883	860.071214565423
+	NW_024037050.1	4375807	4598370468	1050.8622679199516	1084.5340669312288
+	NW_024037051.1	9838844	12482316522	1268.6771456077563	3715.966582404563
+	NW_024037052.1	6521856	5075550859	778.2371857029656	770.8512662324594
+	NW_024037053.1	3586757	5895707535	1643.7432296082507	1716.2933186254652
+	NW_024037054.1	10276604	13430059963	1306.8577871639309	1719.7928522595148
+	NW_024037055.1	10876238	10340608520	950.7523207932743	1001.90017179749
+	NW_024037056.1	11975690	21440057978	1790.2983442290172	2311.652907067743
+	NW_024037057.1	9341257	15248821197	1632.4164078774409	1982.524688329026
+	NW_024037058.1	11947731	11589450940	970.0127112001434	1153.295612327634
+	NW_024037059.1	26234255	29035283947	1106.7699062542465	1402.7235662965475
+	NW_024037060.1	5570993	5616757393	1008.2147640465532	1177.7704114867904
+	NW_024037061.1	12169551	20688760408	1700.043034291076	3008.3724208722097
+	NW_024037062.1	5642017	6739692114	1194.553670079335	1316.0759754243097
+	NW_024037063.1	14611778	17476668796	1196.0672271369028	1323.04440643812
+	NW_024037064.1	6127778	3302644176	538.9627652960013	620.5150576866814
+	NW_024037065.1	3531341	3089901697	874.9938612555401	1084.4437962283748
+	NW_024037066.1	6500858	9128270884	1404.164017118971	1708.9943861378692
+	NW_024037067.1	5767044	6468951258	1121.7100577002707	1230.7151363100375
+	NW_024037068.1	13835222	14211832066	1027.2211075470998	1232.6650941552803
+	NW_024037069.1	30163270	35726022769	1184.4214095156128	1359.6277201821551
+	NW_024037070.1	6896869	6524977495	946.0782124468363	988.4027975183784
+	NW_024037071.1	7610798	7040718533	925.09596667787	1257.9388881227674
+	NW_024037072.1	26679044	29882622253	1120.0784500748978	1488.1550997992442
+	NW_024037073.1	15314703	14473246721	945.0556580170049	1028.8665341847534
+	NW_024037074.1	29839162	43486798401	1457.3733136674548	1797.040605512776
+	NW_024037075.1	9304806	10649346685	1144.4995935433797	1595.211459938845
+	NW_024037076.1	17650961	22304604449	1263.648163349293	1536.2908206186614
 
 

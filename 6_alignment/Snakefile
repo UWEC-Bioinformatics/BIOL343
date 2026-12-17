@@ -15,7 +15,7 @@ rule fetch_fastq:
 rule fastq_qc:
     input: "fastq/{sample}.fastq.gz"
     output: "fastq/qc/{sample}-fastqc.html"
-    threads: 1
+    threads: THREADS
     shell: """
     mkdir -p fastq/qc
     fastqc -t {threads} {input} -o fastq/qc
@@ -35,7 +35,7 @@ rule trim_qc:
         "trimmed/{sample}.fastq.gz"
     output:
         "trimmed/qc/{sample}_fastqc.html"
-    threads: 1
+    threads: THREADS
     shell:
         """
         mkdir -p trimmed/qc 

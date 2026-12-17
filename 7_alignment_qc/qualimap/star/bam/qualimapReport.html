@@ -31,7 +31,7 @@
 <h3>QualiMap command line</h3>
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>qualimap bamqc -bam /data/classes/2026/fall/biol343_001/_course_files/Aligned.sorted.bam -gff /data/classes/2026/fall/biol343_001/_course_files/annotations.gtf -nw 400 -hm 3</td>
+<td class=column1>qualimap bamqc -bam ../6_alignment/alignment/star_by_sample/Aligned.sorted.bam -gff ../2_genome_exploration/genome/annotations.gtf -nw 400 -hm 3</td>
 </tr>
 </table>
 </div>
@@ -42,7 +42,7 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Command line: </td>
-<td class=column2>STAR   --runMode alignReads      --runThreadN 32   --genomeDir ../2_genome_exploration/genome/star   --readFilesCommand zcat      --readFilesManifest manifest.tsv      --outFileNamePrefix alignment/star/   --outSAMtype BAM   Unsorted      --outSAMattributes NH   HI   AS   nM   RG      --outSAMunmapped Within      --sjdbFileChrStartEnd alignment/star/SJ.out.tab   </td>
+<td class=column2>STAR   --runMode alignReads      --runThreadN 32   --genomeDir ../2_genome_exploration/genome/star   --readFilesCommand zcat      --readFilesManifest manifest_star_by_sample.tsv      --outFileNamePrefix alignment/star_by_sample/   --outSAMtype BAM   Unsorted      --outSAMattributes NH   HI   AS   nM   RG      --outSAMunmapped Within      --sjdbFileChrStartEnd alignment/star_first_pass/SJ.out.tab   </td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Draw chromosome limits: </td>
@@ -60,7 +60,7 @@
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Analysis date: </td>
-<td class=column2>Tue Oct 20 14:38:41 CDT 2026</td>
+<td class=column2>Wed Dec 16 20:43:44 CST 2026</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Size of a homopolymer: </td>
@@ -77,7 +77,7 @@
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>BAM file: </td>
-<td class=column2>/data/classes/2026/fall/biol343_001/_course_files/Aligned.sorted.bam</td>
+<td class=column2>../6_alignment/alignment/star_by_sample/Aligned.sorted.bam</td>
 </tr>
 </table>
 </div>
@@ -97,7 +97,7 @@
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>GFF file: </td>
-<td class=column2>/data/classes/2026/fall/biol343_001/_course_files/annotations.gtf</td>
+<td class=column2>../2_genome_exploration/genome/annotations.gtf</td>
 </tr>
 </table>
 </div>
@@ -115,51 +115,35 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Reference size</td>
-<td class=column2>1,450,710,225</td>
+<td class=column2>608,344,308</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number of reads</td>
-<td class=column2>535,810,820</td>
+<td class=column2>663,175,840</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mapped reads</td>
-<td class=column2>464,457,033 / 86.68%</td>
+<td class=column2>601,376,404 / 90.68%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Unmapped reads</td>
-<td class=column2>71,353,787 / 13.32%</td>
+<td class=column2>61,799,436 / 9.32%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mapped paired reads</td>
-<td class=column2>464,457,033 / 86.68%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, first in pair</td>
-<td class=column2>232,122,764 / 43.32%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads,  second in pair</td>
-<td class=column2>232,334,269 / 43.36%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, both in pair</td>
-<td class=column2>463,935,462 / 86.59%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, singletons</td>
-<td class=column2>521,571 / 0.1%</td>
+<td class=column2>0 / 0%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Secondary alignments</td>
-<td class=column2>93,080,694</td>
+<td class=column2>138,748,258</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Read min/max/mean length</td>
-<td class=column2>20 / 50 / 57.82</td>
+<td class=column2>20 / 76 / 75</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Clipped reads</td>
-<td class=column2>47,442,136 / 8.85%</td>
+<td class=column2>93,607,220 / 14.11%</td>
 </tr>
 </table>
 </div>
@@ -170,43 +154,19 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Regions size/percentage of reference</td>
-<td class=column2>1,124,009,944 / 77.48%</td>
+<td class=column2>355,085,433 / 58.37%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mapped reads</td>
-<td class=column2>440,578,121  /  82.23%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, only first in pair</td>
-<td class=column2>220,091,640 / 41.08%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, only second in pair</td>
-<td class=column2>220,486,481 / 41.15%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, both in pair</td>
-<td class=column2>440,115,717 / 82.14%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mapped reads, singletons</td>
-<td class=column2>462,404 / 0.09%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Correct strand reads</td>
-<td class=column2>0 / 0%</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Clipped reads</td>
-<td class=column2>47,442,136 / 8.85%</td>
+<td class=column2>494,174,140  /  74.52%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Duplicated reads (estimated)</td>
-<td class=column2>372,402,869 / 84.53%</td>
+<td class=column2>447,501,500 / 90.56%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Duplication rate</td>
-<td class=column2>45.35%</td>
+<td class=column2>64.16%</td>
 </tr>
 </table>
 </div>
@@ -217,27 +177,27 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number/percentage of A's</td>
-<td class=column2>5,999,751,175 / 27.83%</td>
+<td class=column2>7,736,027,868 / 25.64%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number/percentage of C's</td>
-<td class=column2>4,776,330,801 / 22.15%</td>
+<td class=column2>7,078,951,065 / 23.46%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number/percentage of T's</td>
-<td class=column2>5,971,170,323 / 27.7%</td>
+<td class=column2>8,351,234,970 / 27.67%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number/percentage of G's</td>
-<td class=column2>4,812,339,066 / 22.32%</td>
+<td class=column2>7,010,071,720 / 23.23%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Number/percentage of N's</td>
-<td class=column2>326,769 / 0%</td>
+<td class=column2>700,234 / 0%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>GC Percentage</td>
-<td class=column2>44.47%</td>
+<td class=column2>46.69%</td>
 </tr>
 </table>
 </div>
@@ -248,11 +208,11 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mean</td>
-<td class=column2>112.5758</td>
+<td class=column2>1,169.5255</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Standard Deviation</td>
-<td class=column2>1,829.4264</td>
+<td class=column2>1,639.8173</td>
 </tr>
 </table>
 </div>
@@ -263,26 +223,7 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mean Mapping Quality</td>
-<td class=column2>234.84</td>
-</tr>
-</table>
-</div>
-
-
-<div class=table-summary>
-<h3>Insert size (inside of regions)</h3>
-<table class="summary hovertable">
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Mean</td>
-<td class=column2>1,529.98</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>Standard Deviation</td>
-<td class=column2>11,479.29</td>
-</tr>
-<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td class=column1>P25/Median/P75</td>
-<td class=column2>142 / 232 / 662</td>
+<td class=column2>190.86</td>
 </tr>
 </table>
 </div>
@@ -293,23 +234,23 @@
 <table class="summary hovertable">
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Insertions</td>
-<td class=column2>1,997,817</td>
+<td class=column2>8,721,631</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mapped reads with at least one insertion</td>
-<td class=column2>0.43%</td>
+<td class=column2>1.44%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Deletions</td>
-<td class=column2>2,378,266</td>
+<td class=column2>9,207,101</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Mapped reads with at least one deletion</td>
-<td class=column2>0.51%</td>
+<td class=column2>1.52%</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
 <td class=column1>Homopolymer indels</td>
-<td class=column2>45.8%</td>
+<td class=column2>42.83%</td>
 </tr>
 </table>
 </div>
@@ -326,186 +267,214 @@
 <td><b>Standard deviation</b></td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141021.1</td>
-<td>47053337</td>
-<td>4781274050</td>
-<td>101.6139</td>
-<td>470.4774</td>
+<td>NW_024037047.1</td>
+<td>19111453</td>
+<td>18321926356</td>
+<td>958.6883</td>
+<td>2,031.1095</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141022.1</td>
-<td>50330605</td>
-<td>5403918308</td>
-<td>107.3684</td>
-<td>379.0662</td>
+<td>NW_024037048.1</td>
+<td>8513611</td>
+<td>6696327939</td>
+<td>786.5438</td>
+<td>937.5827</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141023.1</td>
-<td>51100130</td>
-<td>15219323458</td>
-<td>297.8334</td>
-<td>7,953.6497</td>
+<td>NW_024037049.1</td>
+<td>5269135</td>
+<td>4315158563</td>
+<td>818.9501</td>
+<td>860.0712</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141024.1</td>
-<td>62463716</td>
-<td>4230701135</td>
-<td>67.7305</td>
-<td>176.2534</td>
+<td>NW_024037050.1</td>
+<td>4375807</td>
+<td>4598370468</td>
+<td>1,050.8623</td>
+<td>1,084.5341</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141025.1</td>
-<td>60964385</td>
-<td>7590731555</td>
-<td>124.5109</td>
-<td>558.5222</td>
+<td>NW_024037051.1</td>
+<td>9838844</td>
+<td>12482316522</td>
+<td>1,268.6771</td>
+<td>3,715.9666</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141026.1</td>
-<td>51779625</td>
-<td>6103905761</td>
-<td>117.8824</td>
-<td>489.1165</td>
+<td>NW_024037052.1</td>
+<td>6521856</td>
+<td>5075550859</td>
+<td>778.2372</td>
+<td>770.8513</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141027.1</td>
-<td>61804200</td>
-<td>6993880914</td>
-<td>113.1619</td>
-<td>541.567</td>
+<td>NW_024037053.1</td>
+<td>3586757</td>
+<td>5895707535</td>
+<td>1,643.7432</td>
+<td>1,716.2933</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141028.1</td>
-<td>47243374</td>
-<td>4889059805</td>
-<td>103.4867</td>
-<td>384.8055</td>
+<td>NW_024037054.1</td>
+<td>10276604</td>
+<td>13430059963</td>
+<td>1,306.8578</td>
+<td>1,719.7929</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141029.1</td>
-<td>46197762</td>
-<td>3306261352</td>
-<td>71.5676</td>
-<td>294.5148</td>
+<td>NW_024037055.1</td>
+<td>10876238</td>
+<td>10340608520</td>
+<td>950.7523</td>
+<td>1,001.9002</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141030.1</td>
-<td>38495732</td>
-<td>4067983207</td>
-<td>105.6736</td>
-<td>351.5439</td>
+<td>NW_024037056.1</td>
+<td>11975690</td>
+<td>21440057978</td>
+<td>1,790.2983</td>
+<td>2,311.6529</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141031.1</td>
-<td>39665076</td>
-<td>3405543094</td>
-<td>85.8575</td>
-<td>322.975</td>
+<td>NW_024037057.1</td>
+<td>9341257</td>
+<td>15248821197</td>
+<td>1,632.4164</td>
+<td>1,982.5247</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141032.1</td>
-<td>41250067</td>
-<td>3941432373</td>
-<td>95.5497</td>
-<td>354.2202</td>
+<td>NW_024037058.1</td>
+<td>11947731</td>
+<td>11589450940</td>
+<td>970.0127</td>
+<td>1,153.2956</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141033.1</td>
-<td>45022023</td>
-<td>3896112575</td>
-<td>86.5379</td>
-<td>221.0665</td>
+<td>NW_024037059.1</td>
+<td>26234255</td>
+<td>29035283947</td>
+<td>1,106.7699</td>
+<td>1,402.7236</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141034.1</td>
-<td>44245082</td>
-<td>4104380257</td>
-<td>92.7647</td>
-<td>375.3305</td>
+<td>NW_024037060.1</td>
+<td>5570993</td>
+<td>5616757393</td>
+<td>1,008.2148</td>
+<td>1,177.7704</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141035.1</td>
-<td>40501019</td>
-<td>3637929442</td>
-<td>89.8232</td>
-<td>444.3083</td>
+<td>NW_024037061.1</td>
+<td>12169551</td>
+<td>20688760408</td>
+<td>1,700.043</td>
+<td>3,008.3724</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141036.1</td>
-<td>46225052</td>
-<td>5351280386</td>
-<td>115.7658</td>
-<td>379.2715</td>
+<td>NW_024037062.1</td>
+<td>5642017</td>
+<td>6739692114</td>
+<td>1,194.5537</td>
+<td>1,316.076</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141037.1</td>
-<td>44469779</td>
-<td>3125205169</td>
-<td>70.2771</td>
-<td>431.2261</td>
+<td>NW_024037063.1</td>
+<td>14611778</td>
+<td>17476668796</td>
+<td>1,196.0672</td>
+<td>1,323.0444</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141038.1</td>
-<td>41750378</td>
-<td>6119405041</td>
-<td>146.5712</td>
-<td>1,451.6386</td>
+<td>NW_024037064.1</td>
+<td>6127778</td>
+<td>3302644176</td>
+<td>538.9628</td>
+<td>620.5151</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141039.1</td>
-<td>39056366</td>
-<td>6879486530</td>
-<td>176.1425</td>
-<td>836.7343</td>
+<td>NW_024037065.1</td>
+<td>3531341</td>
+<td>3089901697</td>
+<td>874.9939</td>
+<td>1,084.4438</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141040.1</td>
-<td>45949448</td>
-<td>4266665980</td>
-<td>92.8557</td>
-<td>294.1953</td>
+<td>NW_024037066.1</td>
+<td>6500858</td>
+<td>9128270884</td>
+<td>1,404.164</td>
+<td>1,708.9944</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141041.1</td>
-<td>39227714</td>
-<td>4774074072</td>
-<td>121.7016</td>
-<td>363.9722</td>
+<td>NW_024037067.1</td>
+<td>5767044</td>
+<td>6468951258</td>
+<td>1,121.7101</td>
+<td>1,230.7151</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141042.1</td>
-<td>31254839</td>
-<td>3536170647</td>
-<td>113.1399</td>
-<td>415.778</td>
+<td>NW_024037068.1</td>
+<td>13835222</td>
+<td>14211832066</td>
+<td>1,027.2211</td>
+<td>1,232.6651</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141043.1</td>
-<td>39698790</td>
-<td>4530644644</td>
-<td>114.1255</td>
-<td>483.5696</td>
+<td>NW_024037069.1</td>
+<td>30163270</td>
+<td>35726022769</td>
+<td>1,184.4214</td>
+<td>1,359.6277</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141044.1</td>
-<td>35537130</td>
-<td>2333692599</td>
-<td>65.6691</td>
-<td>229.2312</td>
+<td>NW_024037070.1</td>
+<td>6896869</td>
+<td>6524977495</td>
+<td>946.0782</td>
+<td>988.4028</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_141045.1</td>
-<td>32708739</td>
-<td>2710208788</td>
-<td>82.8589</td>
-<td>227.3922</td>
+<td>NW_024037071.1</td>
+<td>7610798</td>
+<td>7040718533</td>
+<td>925.096</td>
+<td>1,257.9389</td>
 </tr>
 <tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
-<td>NC_002333.2</td>
-<td>15576</td>
-<td>1337065576</td>
-<td>85,841.3955</td>
-<td>97,467.4747</td>
+<td>NW_024037072.1</td>
+<td>26679044</td>
+<td>29882622253</td>
+<td>1,120.0785</td>
+<td>1,488.1551</td>
+</tr>
+<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
+<td>NW_024037073.1</td>
+<td>15314703</td>
+<td>14473246721</td>
+<td>945.0557</td>
+<td>1,028.8665</td>
+</tr>
+<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
+<td>NW_024037074.1</td>
+<td>29839162</td>
+<td>43486798401</td>
+<td>1,457.3733</td>
+<td>1,797.0406</td>
+</tr>
+<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
+<td>NW_024037075.1</td>
+<td>9304806</td>
+<td>10649346685</td>
+<td>1,144.4996</td>
+<td>1,595.2115</td>
+</tr>
+<tr onmouseover="this.style.backgroundColor='#EEEEEC';" onmouseout="this.style.backgroundColor='#FFFFFF';">
+<td>NW_024037076.1</td>
+<td>17650961</td>
+<td>22304604449</td>
+<td>1,263.6482</td>
+<td>1,536.2908</td>
 </tr>
 </table>
 </div>
@@ -614,24 +583,6 @@
 </div><!-- graph section -->
 
 
-<div class=section>
-
-<h2>Insert Size Across Reference<a class="headerlink" name="genome_insert_size_across_reference.png" title="Permalink to this headline">&nbsp;</a></h2>
-
-<div><img width=100% src="images_qualimapReport/genome_insert_size_across_reference.png"></div>
-
-</div><!-- graph section -->
-
-
-<div class=section>
-
-<h2>Insert Size Histogram<a class="headerlink" name="genome_insert_size_histogram.png" title="Permalink to this headline">&nbsp;</a></h2>
-
-<div><img width=100% src="images_qualimapReport/genome_insert_size_histogram.png"></div>
-
-</div><!-- graph section -->
-
-
 </div>
 
 </div>
@@ -656,8 +607,6 @@
 <li class="toctree-l1"><a class="reference internal" href="#genome_homopolymer_indels">Homopolymer Indels</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#genome_mapping_quality_across_reference.png">Mapping Quality Across Reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#genome_mapping_quality_histogram.png">Mapping Quality Histogram</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#genome_insert_size_across_reference.png">Insert Size Across Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#genome_insert_size_histogram.png">Insert Size Histogram</a></li>
 </div> <!-- sidebar -->
 
 <div class="clearer"></div>
@@ -670,7 +619,7 @@
 <div class="footer">
 <div class="left">
 <div class="footer">
-2026/10/20 14:38:42
+2026/12/16 20:43:45
 </div>
 </div>
 <div class="right">
