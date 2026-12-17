@@ -1,0 +1,145 @@
+configfile: "6_alignment/config.yaml"
+
+rule all:
+    input: 
+        "multiqc_axolotl/multiqc_report.html"
+
+rule fetch_fastq:
+    output:
+        "5_fastq/fastq/{samples}_1.fastq.gz",
+        "5_fastq/fastq/{samples}_2.fastq.gz"
+    threads: 16    
+    shell:
+        "parallel-fastq-dump --split-files --sra-id {wildcards.samples} --threads {threads} --outdir 5_fastq/fastq --gzip"
+       
+rule fastq_qc:
+    input:
+        "5_fastq/fastq/{samples}_1.fastq.gz", 
+        "5_fastq/fastq/{samples}_2.fastq.gz" 
+    output:
+        "5_fastq/fastq/qc/{samples}_1_fastqc.html",
+        "5_fastq/fastq/qc/{samples}_1_fastqc.zip",
+        "5_fastq/fastq/qc/{samples}_2_fastqc.html",
+        "5_fastq/fastq/qc/{samples}_2_fastqc.zip"
+    threads: 32
+    shell:
+        "fastqc -t {threads} {input} -o 5_fastq/fastq/qc"
+
+rule trim_filter:
+    input:
+        "5_fastq/fastq/{samples}_1.fastq.gz", 
+        "5_fastq/fastq/{samples}_2.fastq.gz"
+    output:
+        "5_fastq/trimmed_axolotl/{samples}_1.fastq.gz",
+        "5_fastq/trimmed_axolotl/{samples}_2.fastq.gz"
+    threads: 32
+    shell:
+        "cutadapt -j {threads} -m 20 -u 10 -U 10 "
+        "-a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC " 
+        "-A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT "
+        "-o {output[0]} -p {output[1]} {input[0]} {input[1]};" 
+        # add indexes since you have to specify a paired output for this rule
+
+rule trim_qc:
+   input:
+        "5_fastq/trimmed_axolotl/{samples}_1.fastq.gz",
+        "5_fastq/trimmed_axolotl/{samples}_2.fastq.gz"
+   output:
+        "5_fastq/trimmed_axolotl/qc/{samples}_1_fastqc.html",
+        "5_fastq/trimmed_axolotl/qc/{samples}_1_fastqc.zip",
+        "5_fastq/trimmed_axolotl/qc/{samples}_2_fastqc.html",
+        "5_fastq/trimmed_axolotl/qc/{samples}_2_fastqc.zip"
+   threads: 32
+   shell:
+        "fastqc -t {threads} {input} -o 5_fastq/trimmed_axolotl/qc"
+
+rule fetch_genome:
+    params: 
+        g_url="https://www.axolotl-omics.org/dl/AmexG_v6.0-DD.fa.gz",
+        a_url="https://www.axolotl-omics.org/dl/AmexT_v47-AmexG_v6.0-DD.gtf.gz"
+    output:
+        "2_genome_exploration/genome/genome.fna",
+        "2_genome_exploration/genome/annotations.gtf"
+    shell:
+        "wget -O 2_genome_exploration/genome/genome.fna.gz {params.g_url}\n"
+        "gzip -d -f 2_genome_exploration/genome/genome.fna.gz\n"
+        "wget -O 2_genome_exploration/genome/annotations.gtf.gz {params.a_url}\n"
+        "gzip -f -d 2_genome_exploration/genome/annotations.gtf.gz"
+
+rule star_sa:
+    input:
+        "2_genome_exploration/genome/genome.fna",
+        "2_genome_exploration/genome/annotations.gtf"
+    output:
+        directory("2_genome_exploration/genome/star")
+    threads: 32
+    shell:
+        "STAR --runThreadN {threads} "
+        "--runMode genomeGenerate "
+        "--genomeDir {output} "
+        "--genomeFastaFiles {input[0]} "
+        "--sjdbGTFfile {input[1]} "
+        "--sjdbOverhang 149 "
+        "--genomeSAindexNbases 14 "
+        "--limitGenomeGenerateRAM 100000000000"
+
+rule star_align_first:
+    input:
+        "6_alignment/manifest_axolotl.tsv",
+        "2_genome_exploration/genome/star",
+        expand("5_fastq/trimmed_axolotl/{samples}_{reads}.fastq.gz", samples=config["samples"], reads=[1,2])
+    output:
+        "6_alignment/alignment/star/axolotl/first-pass.Log.final.out",
+        "6_alignment/alignment/star/axolotl/first-pass.SJ.out.tab"
+    threads: 32
+    shell:
+        "STAR " 
+        "--runThreadN {threads} "
+        "--runMode alignReads "
+        "--genomeDir {input[1]} "
+        "--readFilesManifest {input[0]} "
+        "--readFilesCommand zcat "
+        "--outSAMtype BAM Unsorted  "
+        "--genomeSAindexNbases 14 "
+        "--outSAMunmapped Within "
+        "--outFileNamePrefix 6_alignment/alignment/star/axolotl/first-pass." # prefix all files from first pass with first-pass.
+
+
+rule star_align_second:
+    input:
+        "2_genome_exploration/genome/star",
+        "6_alignment/manifest_axolotl.tsv",
+        "6_alignment/alignment/star/axolotl/first-pass.SJ.out.tab",
+        expand("5_fastq/trimmed_axolotl/{samples}_{reads}.fastq.gz", samples=config["samples"], reads=[1,2])
+    output:
+        "6_alignment/alignment/star/axolotl/second-pass.Log.final.out",
+        "6_alignment/alignment/star/axolotl/second-pass.Aligned.out.bam"
+    threads: 32
+    shell:
+        "STAR "
+        "--runThreadN {threads} "
+        "--runMode alignReads "
+        "--genomeDir {input[0]} "
+        "--readFilesManifest {input[1]} "
+        "--readFilesCommand zcat "
+        "--outSAMtype BAM Unsorted "
+        "--outSAMunmapped Within "
+        "--outSAMattributes NH HI AS nM RG "
+        "--outFileNamePrefix 6_alignment/alignment/star/axolotl/second-pass. " 
+        "--sjdbFileChrStartEnd {input[2]}"
+
+rule report: 
+    input:
+        "6_alignment/alignment/star/axolotl/first-pass.Log.final.out",
+        "6_alignment/alignment/star/axolotl/second-pass.Log.final.out",
+        fastq_html = expand("5_fastq/fastq/qc/{samples}_{reads}_fastqc.html", samples=config["samples"], reads=[1,2]),
+        fastq_zip = expand("5_fastq/fastq/qc/{samples}_{reads}_fastqc.zip", samples=config["samples"], reads=[1,2]),
+        trimmed_html = expand("5_fastq/trimmed_axolotl/qc/{samples}_{reads}_fastqc.html", samples=config["samples"], reads=[1,2]),
+        trimmed_zip = expand("5_fastq/trimmed_axolotl/qc/{samples}_{reads}_fastqc.zip", samples=config["samples"], reads=[1,2]),
+    output:
+        "multiqc_axolotl/multiqc_report.html"
+    shell:
+        "multiqc --force -n multiqc_report.html -o multiqc_axolotl 5_fastq/fastq/qc 5_fastq/trimmed_axolotl/qc 6_alignment/alignment/star/axolotl"
+
+
+# ran successfully using "snakemake --snakefile 6_alignment/Snakefile --cores 32 -np --forceall"
