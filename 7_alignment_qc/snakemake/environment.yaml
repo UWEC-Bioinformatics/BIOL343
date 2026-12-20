@@ -1,3 +1,4 @@
+name: hw_7
 channels:
   - conda-forge
   - bioconda
@@ -10,5 +11,6 @@ dependencies:
   - samtools=1.6=hc3601fc_10
   - snakemake-minimal >=9.7.1
   - star=2.7.10b=h9ee0642_0
+  - subread=2.0.6=he4a0461_2
 
   
