@@ -19,7 +19,7 @@ rule fastq_qc:
         "homework/qc/{sample}_1_fastqc.html"
     threads: 32
     shell:
-        "fastqc -t {threads} homework/fastq/{wildcards.sample}.fastq.gz -o homework/qc"
+        "fastqc -t {threads} homework/fastq/{wildcards.sample}_1.fastq.gz -o homework/qc"
 
 rule trim_filter:
     input:
@@ -41,7 +41,7 @@ rule trim_qc:
         "homework/trimmed/qc/{sample}_1_fastqc.html"
     threads: 32
     shell:
-        "fastqc -t {threads} homework/trimmed/{wildcards.sample}.fastq.gz -o homework/trimmed/qc"
+        "fastqc -t {threads} homework/trimmed/{wildcards.sample}_1.fastq.gz -o homework/trimmed/qc"
 
 rule fetch_genome:
     output:
@@ -58,7 +58,7 @@ rule star_sa:
         fna="genome/my_genome.fna",
         gtf="genome/my_annotations.gtf"
     output:
-        dir="genome/homework/star",
+        dir=directory("genome/homework/star"),
         sa="genome/homework/star/SA",
         sai="genome/homework/star/SAindex"
     threads: 32
@@ -75,10 +75,10 @@ rule star_sa:
 rule star_align_first:
     input:
         manifest="homework_manifest.tsv",
-        genome = "genome/homework/star"
+        genome = directory("genome/homework/star")
     output:
-        "homework/alignment/star/SJ.out.tab",
-        "homework/alignment/star/first-pass.final.out"
+        "homework/alignment/star/first-pass.SJ.out.tab",
+        "homework/alignment/star/first-pass.Log.final.out"
     threads: 32
     shell:
         "STAR "
@@ -89,15 +89,15 @@ rule star_align_first:
         "--readFilesCommand zcat "
         "--outSAMtype BAM Unsorted "
         "--outSAMunmapped Within "
-        "--outFileNamePrefix homework/alignment/star/"
+        "--outFileNamePrefix homework/alignment/star/first-pass."
 
 rule star_align_second:
     input:
         manifest="homework_manifest.tsv",
-        SJ="homework/alignment/star/SJ.out.tab"
+        SJ="homework/alignment/star/first-pass.SJ.out.tab"
     output:
-        "homework/alignment/star/Aligned.out.bam",
-        "homework/alignment/star/second-pass.final.out"
+        "homework/alignment/star/second-pass.Aligned.out.bam",
+        "homework/alignment/star/second-pass.Log.final.out"
     threads: 32
     shell:
         "STAR "
@@ -109,12 +109,12 @@ rule star_align_second:
         "--outSAMtype BAM Unsorted "
         "--outSAMunmapped Within "
         "--outSAMattributes NH HI AS nM RG "
-        "--outFileNamePrefix homework/alignment/star/second/ "
+        "--outFileNamePrefix homework/alignment/star/second-pass. "
         "--sjdbFileChrStartEnd {input.SJ}"
 
 rule sort:
     input:
-        "homework/alignment/star/Aligned.out.bam"
+        "homework/alignment/star/second-pass.Aligned.out.bam"
     output:
         "homework/alignment/star/Aligned.sorted.bam"
     threads: 32
@@ -144,8 +144,8 @@ rule qualimap:
         bam="homework/alignment/star/Aligned.sorted.bam",
         gtf="genome/my_annotations.gtf"
     output:
-        bam="homework/qualimap/star/bam",
-        rna="homework/qualimap/star/rnaseq"
+        bam=directory("homework/qualimap/star/bam"),
+        rna=directory("homework/qualimap/star/rnaseq")
     threads: 32
     run:
         shell("qualimap bamqc -nt {threads} --java-mem-size=64G -outdir {output.bam} -bam {input.bam}  --feature-file {input.gtf}")
@@ -155,9 +155,9 @@ rule report:
     input:
         expand("homework/trimmed/qc/{sample}_1_fastqc.zip", sample=config["fastq_files"]),
         expand("homework/trimmed/qc/{sample}_1_fastqc.html", sample=config["fastq_files"]),
-        "homework/qualimap/star/bam",
-        "homework/qualimap/star/bam"
+        directory("homework/qualimap/star/bam"),
+        directory("homework/qualimap/star/bam")
     output:
         "homework/multiqc/multiqc_report.html"
     shell:
-        "multiqc --force -d homework/qc/ homework/trimmed/qc/ homework/alignment/star/ homework/qualimap/star/bam homework/qualimap/star/rnaseq homework/-o homework/multiqc/"
+        "multiqc --force -d homework/qc/ homework/trimmed/qc/ homework/alignment/star/ homework/qualimap/star/bam homework/qualimap/star/rnaseq homework/ -o homework/multiqc/"
