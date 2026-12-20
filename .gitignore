@@ -218,3 +218,7 @@ whole_pipeline.ipynb
 8_counting/homework/star.bam
 8_counting/homework/star.bam.bai
 8_counting/homework/my_star_counts.tsv
+5_fastq/snakemake/homework/
+6_alignment/snakemake/homework
+6_alignment/snakemake/genome
+7_alignment_qc/snakemake/
